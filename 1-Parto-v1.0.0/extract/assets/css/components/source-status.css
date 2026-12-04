@@ -1,0 +1,15 @@
+.source-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.source-row { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.source-row:last-child { border-bottom: 0; }
+.source-dot { width: 8px; height: 8px; border-radius: 3px; background: var(--lv, var(--muted)); }
+.source-name { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.source-name b { font-weight: 600; font-size: 14px; }
+.source-name small, .source-state small { font-size: 12px; color: var(--muted); }
+.source-state { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.form-grid .field-wide { grid-column: 1 / -1; }
+.form-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.peak-list { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; }
+.peak-list li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.peak-list li:last-child { border-bottom: 0; }
+@media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }

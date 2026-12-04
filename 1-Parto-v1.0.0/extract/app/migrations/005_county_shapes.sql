@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS `county_shapes` (
+  `slug` VARCHAR(40) NOT NULL,
+  `pcode` VARCHAR(20) NULL,
+  `geojson` MEDIUMTEXT NOT NULL,
+  `source` VARCHAR(60) NOT NULL DEFAULT 'ocha-cod-ab',
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`slug`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

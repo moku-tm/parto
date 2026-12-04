@@ -1,0 +1,20 @@
+{
+  "scope": "national",
+  "base_temp_c": 17.0,
+  "coefficients": {
+    "intercept": 43808.3,
+    "cdd": 914.4,
+    "hdd": 471.1,
+    "friday": -3950.1,
+    "holiday": -6374.0
+  },
+  "metrics": {
+    "mae": 2776.0,
+    "mape": 5.2,
+    "r2": 0.571,
+    "n_train": 772,
+    "n_test": 194
+  },
+  "trained_from": "2024-03-20",
+  "trained_to": "2026-05-18"
+}

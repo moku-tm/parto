@@ -1,0 +1,336 @@
+{
+  "seed": 1405,
+  "generated_at": "2026-12-03T19:50:48",
+  "issues": [
+    {
+      "file": "peaks.csv",
+      "issue": "date in Gregorian ISO format instead of Jalali",
+      "rows_affected": 78,
+      "note": ""
+    },
+    {
+      "file": "peaks.csv",
+      "issue": "Persian (Farsi) digits in date",
+      "rows_affected": 59,
+      "note": ""
+    },
+    {
+      "file": "peaks.csv",
+      "issue": "unpadded Jalali date e.g. 1404/3/7",
+      "rows_affected": 49,
+      "note": ""
+    },
+    {
+      "file": "peaks.csv",
+      "issue": "dash-separated Jalali date e.g. 1404-03-07",
+      "rows_affected": 39,
+      "note": ""
+    },
+    {
+      "file": "peaks.csv",
+      "issue": "missing peak_mw",
+      "rows_affected": 7,
+      "note": ""
+    },
+    {
+      "file": "peaks.csv",
+      "issue": "peak_mw reported in GW instead of MW",
+      "rows_affected": 6,
+      "note": ""
+    },
+    {
+      "file": "peaks.csv",
+      "issue": "thousands separator in peak_mw e.g. 59,375",
+      "rows_affected": 10,
+      "note": ""
+    },
+    {
+      "file": "peaks.csv",
+      "issue": "unit suffix inside value",
+      "rows_affected": 4,
+      "note": ""
+    },
+    {
+      "file": "peaks.csv",
+      "issue": "zero peak (scraper failure)",
+      "rows_affected": 3,
+      "note": ""
+    },
+    {
+      "file": "peaks.csv",
+      "issue": "typo: extra digit (x10 outlier)",
+      "rows_affected": 2,
+      "note": ""
+    },
+    {
+      "file": "peaks.csv",
+      "issue": "negative peak",
+      "rows_affected": 2,
+      "note": ""
+    },
+    {
+      "file": "peaks.csv",
+      "issue": "Persian digits in peak_mw",
+      "rows_affected": 5,
+      "note": ""
+    },
+    {
+      "file": "peaks.csv",
+      "issue": "12-hour AM/PM time format",
+      "rows_affected": 8,
+      "note": ""
+    },
+    {
+      "file": "peaks.csv",
+      "issue": "time without separator e.g. 2015",
+      "rows_affected": 5,
+      "note": ""
+    },
+    {
+      "file": "peaks.csv",
+      "issue": "time with dot separator e.g. 20.15",
+      "rows_affected": 5,
+      "note": ""
+    },
+    {
+      "file": "peaks.csv",
+      "issue": "time with seconds",
+      "rows_affected": 3,
+      "note": ""
+    },
+    {
+      "file": "peaks.csv",
+      "issue": "missing peak_time",
+      "rows_affected": 4,
+      "note": ""
+    },
+    {
+      "file": "peaks.csv",
+      "issue": "invalid hour 24",
+      "rows_affected": 2,
+      "note": ""
+    },
+    {
+      "file": "peaks.csv",
+      "issue": "night peak and day peak swapped (day_peak_mw > peak_mw)",
+      "rows_affected": 5,
+      "note": ""
+    },
+    {
+      "file": "peaks.csv",
+      "issue": "placeholder '-' in day_peak_mw",
+      "rows_affected": 3,
+      "note": ""
+    },
+    {
+      "file": "peaks.csv",
+      "issue": "placeholder '--:--' in day_peak_time",
+      "rows_affected": 3,
+      "note": ""
+    },
+    {
+      "file": "peaks.csv",
+      "issue": "leading/trailing whitespace in date",
+      "rows_affected": 10,
+      "note": ""
+    },
+    {
+      "file": "peaks.csv",
+      "issue": "conflicting duplicate date (preliminary vs final value)",
+      "rows_affected": 6,
+      "note": ""
+    },
+    {
+      "file": "peaks.csv",
+      "issue": "exact duplicate rows",
+      "rows_affected": 12,
+      "note": ""
+    },
+    {
+      "file": "peaks.csv",
+      "issue": "missing days (gaps in the series)",
+      "rows_affected": 9,
+      "note": "2024-06-23, 2024-10-25, 2024-12-17, 2025-04-26, 2025-08-08, 2025-09-23, 2025-10-20, 2026-02-05, 2026-11-27"
+    },
+    {
+      "file": "peaks.csv",
+      "issue": "rows out of chronological order",
+      "rows_affected": 39,
+      "note": ""
+    },
+    {
+      "file": "weather_hourly.csv",
+      "issue": "city name variants (case / whitespace / Persian)",
+      "rows_affected": 2366,
+      "note": ""
+    },
+    {
+      "file": "weather_hourly.csv",
+      "issue": "time with space instead of T",
+      "rows_affected": 1419,
+      "note": ""
+    },
+    {
+      "file": "weather_hourly.csv",
+      "issue": "time in DD/MM/YYYY HH:MM format",
+      "rows_affected": 473,
+      "note": ""
+    },
+    {
+      "file": "weather_hourly.csv",
+      "issue": "block in UTC (Z suffix, :30 minutes) instead of Asia/Tehran",
+      "rows_affected": 227,
+      "note": "Karaj 2025-10-10..19"
+    },
+    {
+      "file": "weather_hourly.csv",
+      "issue": "sentinel -999 temperature",
+      "rows_affected": 94,
+      "note": ""
+    },
+    {
+      "file": "weather_hourly.csv",
+      "issue": "missing temperature",
+      "rows_affected": 141,
+      "note": ""
+    },
+    {
+      "file": "weather_hourly.csv",
+      "issue": "Fahrenheit block",
+      "rows_affected": 159,
+      "note": "Tehran 2025-07-01..07"
+    },
+    {
+      "file": "weather_hourly.csv",
+      "issue": "single-hour temperature spikes",
+      "rows_affected": 25,
+      "note": ""
+    },
+    {
+      "file": "weather_hourly.csv",
+      "issue": "stuck sensor (constant value)",
+      "rows_affected": 46,
+      "note": "Karaj 2026-02-14..15 = 7.3"
+    },
+    {
+      "file": "weather_hourly.csv",
+      "issue": "decimal comma in temperature",
+      "rows_affected": 141,
+      "note": ""
+    },
+    {
+      "file": "weather_hourly.csv",
+      "issue": "humidity > 100",
+      "rows_affected": 94,
+      "note": ""
+    },
+    {
+      "file": "weather_hourly.csv",
+      "issue": "negative humidity",
+      "rows_affected": 47,
+      "note": ""
+    },
+    {
+      "file": "weather_hourly.csv",
+      "issue": "missing humidity",
+      "rows_affected": 141,
+      "note": ""
+    },
+    {
+      "file": "weather_hourly.csv",
+      "issue": "percent sign in humidity",
+      "rows_affected": 236,
+      "note": ""
+    },
+    {
+      "file": "weather_hourly.csv",
+      "issue": "negative wind speed",
+      "rows_affected": 47,
+      "note": ""
+    },
+    {
+      "file": "weather_hourly.csv",
+      "issue": "impossible wind spikes",
+      "rows_affected": 20,
+      "note": ""
+    },
+    {
+      "file": "weather_hourly.csv",
+      "issue": "wind in m/s instead of km/h",
+      "rows_affected": 116,
+      "note": "Tehran 2026-04-01..05"
+    },
+    {
+      "file": "weather_hourly.csv",
+      "issue": "junk 'load' column (almost all empty)",
+      "rows_affected": 47328,
+      "note": ""
+    },
+    {
+      "file": "weather_hourly.csv",
+      "issue": "outage: missing 3 days",
+      "rows_affected": 71,
+      "note": "Karaj 2025-12-02..04"
+    },
+    {
+      "file": "weather_hourly.csv",
+      "issue": "random missing hours",
+      "rows_affected": 709,
+      "note": ""
+    },
+    {
+      "file": "weather_hourly.csv",
+      "issue": "duplicate hours",
+      "rows_affected": 236,
+      "note": ""
+    },
+    {
+      "file": "weather_hourly.csv",
+      "issue": "rows outside the peaks date range",
+      "rows_affected": 96,
+      "note": "2024-03-18..19"
+    },
+    {
+      "file": "weather_hourly.csv",
+      "issue": "rows out of order",
+      "rows_affected": 468,
+      "note": ""
+    },
+    {
+      "file": "climate_normals.csv",
+      "issue": "missing (city,month,hour) combos",
+      "rows_affected": 3,
+      "note": "Tehran,10,8; Karaj,1,22; Tehran,6,1"
+    },
+    {
+      "file": "climate_normals.csv",
+      "issue": "duplicate rows",
+      "rows_affected": 2,
+      "note": ""
+    },
+    {
+      "file": "climate_normals.csv",
+      "issue": "value in Fahrenheit",
+      "rows_affected": 2,
+      "note": ""
+    },
+    {
+      "file": "climate_normals.csv",
+      "issue": "hour = 24 (should be 0..23)",
+      "rows_affected": 1,
+      "note": ""
+    },
+    {
+      "file": "climate_normals.csv",
+      "issue": "city name variants",
+      "rows_affected": 6,
+      "note": ""
+    },
+    {
+      "file": "peaks.csv",
+      "issue": "empty trailing rows",
+      "rows_affected": 2,
+      "note": ""
+    }
+  ]
+}

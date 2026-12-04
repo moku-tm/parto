@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>پرتو · داشبورد و سیستم طراحی</title>
+<meta name="description" content="داشبورد پرتو: وضعیت لحظه‌ای برق، گاز، دما و هوای ۳۱ استان ایران. به‌همراه پالت رنگ، لوگوتایپ و مستندات رابط کاربری.">
+<meta name="theme-color" content="#0F1F5C">
+<link rel="icon" href="assets/logo/parto-icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/fonts/DastkhatRoundFaNum-Variable.woff2?v=1.220" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/dastkhat.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5M12 8h.01"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7.5" cy="7.5" r="3.5"/><circle cx="16.5" cy="7.5" r="3.5"/><circle cx="7.5" cy="16.5" r="3.5"/><circle cx="16.5" cy="16.5" r="3.5"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-2 2-5 5-5 8a7 7 0 0 0 7 7Z"/></symbol>
+  <symbol id="i-temp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M14 14.8V4a2 2 0 1 0-4 0v10.8a4 4 0 1 0 4 0Z"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h7"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2-6-2ZM9 4v14M15 6v14"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-8-4.6-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.4 12 20 12 20Z"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3ZM9 8h6M9 12h6"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 14H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1A2 2 0 1 1 7 4.2l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M9 16l-4-4 4-4M5 12h11"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/></symbol>
+ </defs>
+</svg>
+
+<div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<!-- ======================= DASHBOARD ======================= -->
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="https://parto.moku.ir" aria-label="پرتو، صفحه اصلی">
+      <img class="icon" src="assets/logo/parto-icon.svg" alt="">
+      <img class="word" src="assets/logo/parto-logotype.svg" alt="پرتو">
+    </a>
+
+    <nav class="nav" aria-label="منوی اصلی">
+      <a class="active" href="#">خانه</a>
+      <a href="#">هشدارها</a>
+      <a href="#">دستیار</a>
+      <a href="#">من همراهم</a>
+      <a href="#">نظرسنجی</a>
+      <a href="#">بررسی قبض</a>
+    </nav>
+
+    <div class="tools">
+      <button class="icon-btn" aria-label="جست‌وجو"><svg><use href="#i-search"/></svg></button>
+      <button class="icon-btn bell" aria-label="هشدارها"><svg><use href="#i-bell"/></svg></button>
+      <button class="icon-btn" aria-label="درباره"><svg><use href="#i-info"/></svg></button>
+      <div class="user">
+        <div class="avatar">پ</div>
+        <div class="who"><b>پل</b><small>استان تهران</small></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="body">
+    <aside class="rail" aria-label="ابزارها">
+      <div class="rail-group">
+        <button data-theme-set="light" class="on" aria-label="حالت روشن"><svg><use href="#i-sun"/></svg></button>
+        <button data-theme-set="dark" aria-label="حالت تیره"><svg><use href="#i-moon"/></svg></button>
+      </div>
+      <div class="rail-group grow">
+        <button class="on" aria-label="داشبورد"><svg><use href="#i-grid"/></svg></button>
+        <button aria-label="برق"><svg><use href="#i-bolt"/></svg></button>
+        <button aria-label="گاز"><svg><use href="#i-flame"/></svg></button>
+        <button aria-label="هوا"><svg><use href="#i-wind"/></svg></button>
+        <button aria-label="نقشه"><svg><use href="#i-map"/></svg></button>
+        <button aria-label="دستیار"><svg><use href="#i-chat"/></svg></button>
+        <button aria-label="قبض"><svg><use href="#i-receipt"/></svg></button>
+        <button aria-label="تنظیمات"><svg><use href="#i-gear"/></svg></button>
+        <span class="spacer"></span>
+        <button aria-label="راهنما"><svg><use href="#i-help"/></svg></button>
+        <button aria-label="خروج"><svg><use href="#i-out"/></svg></button>
+      </div>
+    </aside>
+
+    <main>
+      <section class="greet">
+        <h1 id="greeting">عصر بخیر، پل</h1>
+        <p>شبکهٔ برق تهران آرومه؛ لباسشویی، ظرفشویی و اتو رو همین حالا روشن کن.</p>
+        <span class="live"><i class="pulse"></i><span id="clock">پنجشنبه ۱۲ آذر ۱۴۰۵</span></span>
+      </section>
+
+      <div class="grid-top">
+        <!-- Card 1 -->
+        <article class="card">
+          <div class="label">بار برق تهران از ظرفیت</div>
+          <div class="big">۷۸٪ <small>عادی</small></div>
+          <span class="delta"><span class="chip ok"><i></i>۴٪ کمتر</span> از همین ساعت دیروز</span>
+          <div class="meter"><span id="meter" style="width:0"></span></div>
+          <div class="meter-scale"><span>۰٪</span><span>عادی</span><span>مراقب</span><span>پیک</span><span>۱۰۰٪</span></div>
+          <div class="btns">
+            <button class="btn btn-primary"><svg><use href="#i-sparkle"/></svg>از دستیار بپرس</button>
+            <button class="btn btn-soft"><svg><use href="#i-map"/></svg>جزئیات تهران</button>
+          </div>
+          <div class="sub">بازه‌های امروز · برآورد</div>
+          <div class="mini-row">
+            <div class="mini"><div class="t">ساعت سبز</div><div class="v">۱۲ تا ۱۵</div><div class="s s-ok">بهترین زمان</div></div>
+            <div class="mini"><div class="t">اوج فشار</div><div class="v">۱۹:۰۰</div><div class="s s-watch">پرمصرف نه</div></div>
+            <div class="mini"><div class="t">سبزترین بازه</div><div class="v">۲۱ تا ۱۵</div><div class="s s-ok">تا فردا</div></div>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="card" style="padding:0">
+          <div class="quad">
+            <div class="stat hero">
+              <span class="ico"><svg><use href="#i-flame"/></svg></span>
+              <div class="label">فشار گاز</div>
+              <div class="num">۹۴ <small>از ۱۰۰</small></div>
+              <div class="foot">↑ پایدار در ۲۴ ساعت گذشته</div>
+            </div>
+            <div class="stat">
+              <span class="ico"><svg><use href="#i-temp"/></svg></span>
+              <div class="label">دمای هوا</div>
+              <div class="num">۷°</div>
+              <div class="foot">رطوبت ۷۶٪ · باد ۴ کیلومتر بر ساعت</div>
+            </div>
+            <div class="stat">
+              <span class="ico"><svg><use href="#i-wind"/></svg></span>
+              <div class="label">کیفیت هوا</div>
+              <div class="num">۹۶ <small>AQI</small></div>
+              <div class="foot"><span class="s-watch">● متوسط</span> · PM2.5: ۲۳</div>
+            </div>
+            <div class="stat">
+              <span class="ico"><svg><use href="#i-bolt"/></svg></span>
+              <div class="label">بیشترین بار امروز</div>
+              <div class="num">۹۰٪</div>
+              <div class="foot"><span class="s-crisis">↑</span> ساعت ۱۹:۰۰</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3 chart -->
+        <article class="card chart-card">
+          <h3>بار برق تهران</h3>
+          <div class="label">درصد ظرفیت، ساعت به ساعت</div>
+          <div class="chart-head">
+            <div class="seg" role="tablist">
+              <button class="on" data-range="today">امروز</button>
+              <button data-range="next">۲۴ ساعت آینده</button>
+            </div>
+            <div class="legend">
+              <span><i style="background:var(--brand)"></i>بار پایه</span>
+              <span><i style="background:var(--orchid)"></i>اضافه بر عادی</span>
+            </div>
+          </div>
+          <div class="chart">
+            <div class="bars" id="bars"></div>
+            <div class="hours" id="hours"></div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Filters -->
+      <div class="filters">
+        <span class="ttl">فیلترهای فعال <span class="badge">۲</span></span>
+        <div class="field">همه استان‌ها <svg><use href="#i-chev"/></svg></div>
+        <div class="field">همه وضعیت‌ها <svg><use href="#i-chev"/></svg></div>
+        <div class="field">۱۲ آذر ۱۴۰۵ <svg><use href="#i-cal"/></svg></div>
+        <div class="field">۱۹ آذر ۱۴۰۵ <svg><use href="#i-cal"/></svg></div>
+        <label class="field"><span class="sr-only">جست‌وجوی استان</span><input id="q" placeholder="جست‌وجوی استان"><svg><use href="#i-search"/></svg></label>
+      </div>
+
+      <!-- Dark panel -->
+      <section class="panel">
+        <div class="tabs" role="tablist">
+          <button data-f="all">همه ۳۱</button>
+          <button data-f="watch" class="on">مراقب ۱۲</button>
+          <button data-f="ok">عادی ۱۹</button>
+        </div>
+        <div>
+          <h3>وضعیت برق استان‌ها</h3>
+          <div class="list" id="list"></div>
+        </div>
+        <div class="detail" id="detail"></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- ======================= DOCUMENTATION ======================= -->
+<div class="doc">
+
+  <!-- PALETTE -->
+  <section class="sec reveal" id="palette">
+    <span class="eyebrow">۰۱ · پالت رنگ</span>
+    <h2>پالت رنگی پرتو</h2>
+    <p class="lead">روی هر رنگ کلیک کنید تا کد HEX کپی شود. نام توکن‌ها همان متغیرهای CSS در فایل <code class="mono">style.css</code> هستند.</p>
+    <div class="split" style="margin-top:22px">
+      <div class="img-card"><img src="assets/img/glass-palette.webp" alt="تراشه‌های رنگی شیشه‌ای معلق"><span class="tag">پالت، روی شیشه</span></div>
+      <div id="pal-brand-wrap"></div>
+    </div>
+    <div id="palette-groups"></div>
+  </section>
+
+  <section class="sec reveal" id="brand">
+    <span class="eyebrow">۰۲ · هویت</span>
+    <h2>پرتو؛ نور روی شبکه</h2>
+    <p class="lead">پرتو وضعیت لحظه‌ای برق، گاز، دما و هوای ۳۱ استان را نشان می‌دهد و می‌گوید الان وقت روشن کردن وسایل پرمصرف هست یا نه. زبان بصری از همین ایده آمده: یک پرتو نور که از دل منشور شیشه‌ای عبور می‌کند و به اطلاعات قابل فهم تبدیل می‌شود.</p>
+    <div class="hero-doc">
+      <img src="assets/img/glass-hero.webp" alt="نشان پرتو به‌شکل شیشه‌ای سه‌بعدی معلق">
+      <div class="glass">
+        <img src="assets/logo/parto-logotype-white.svg" alt="پرتو">
+        <p>نشان شش‌ضلعی و حرف P گرد، با لوگوتایپ تازه بر پایهٔ دستخط BarDots.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGO -->
+  <section class="sec reveal" id="logo">
+    <span class="eyebrow">۰۳ · لوگوتایپ</span>
+    <h2>لوگوتایپ «پرتو»</h2>
+    <p class="lead">لوگوتایپ با دستخط BarDots در وزن Black ساخته و به مسیر برداری تبدیل شده، پس بدون نصب فونت همه‌جا درست دیده می‌شود. دو نقطهٔ «ت» در این سبک به یک کپسول تبدیل می‌شوند؛ همین کپسول را با گرادیان آبی تا ارکیده رنگ کردیم تا خودش «پرتو» باشد. گوشه‌های گرد حروف با سر گرد حرف P در نشان هم‌خانواده‌اند.</p>
+    <div class="logo-grid">
+      <div class="logo-box light"><img src="assets/logo/parto-lockup.svg" alt="لوگو کامل پرتو"><span class="cap">لاک‌آپ افقی · روی روشن</span></div>
+      <div class="logo-stack">
+        <div class="logo-box dark" style="min-height:200px"><img src="assets/logo/parto-logotype-white.svg" alt="" style="max-height:110px"><span class="cap">نسخه سفید · روی سرمه‌ای</span></div>
+        <div class="logo-box glassy" style="min-height:200px"><div class="pane"><img src="assets/logo/parto-logotype-white.svg" alt="" style="max-height:80px"></div><span class="cap">روی شیشه و تصویر</span></div>
+      </div>
+    </div>
+    <table class="spec">
+      <tr><th>قاعده</th><th>مقدار</th><th>چرا</th></tr>
+      <tr><td>حریم امن</td><td>برابر ارتفاع کپسول «ت» از هر طرف</td><td>کپسول کوچک‌ترین جزء ثابت لوگو است و با بزرگ و کوچک شدن متناسب می‌ماند.</td></tr>
+      <tr><td>کمترین اندازه</td><td><code>24px</code> ارتفاع لوگوتایپ · <code>20px</code> نشان</td><td>زیر این اندازه فضای خالی «و» و فاصلهٔ نقطه‌های «پ» پر می‌شود.</td></tr>
+      <tr><td>رنگ مجاز</td><td>سرمه‌ای <code>#0F1F5C</code> یا سفید، کپسول همیشه گرادیان پرتو</td><td>کپسول رنگی امضای برند است؛ بقیهٔ لوگو تک‌رنگ می‌ماند تا خوانا باشد.</td></tr>
+      <tr><td>ممنوع</td><td>کشیدن، چرخاندن، سایه‌ی سنگین، فاصله‌گذاری حروف</td><td>اتصال حروف فارسی و تعادل نقطه‌ها به هم می‌ریزد.</td></tr>
+    </table>
+  </section>
+
+  <!-- TYPE -->
+  <section class="sec reveal" id="type">
+    <span class="eyebrow">۰۴ · تایپوگرافی</span>
+    <h2>فونت دستخط، نسخهٔ ۱.۲۲۰</h2>
+    <p class="lead">کامل‌ترین نسخهٔ دستخط (نسخهٔ ۱.۲۲۰ با مجوز آزاد <span dir="ltr">SIL OFL 1.1</span>) در بسته آمده است. در رابط از <b>Dastkhat Round FaNum</b> استفاده شده: حروف و نقطه‌های گرد با نشان پرتو هم‌خوانی دارند، و نسخهٔ FaNum عددهای لاتین داده را بدون تغییر کد، فارسی نمایش می‌دهد. کدهای رنگ با <b>Dastkhat Mono</b> نوشته شده‌اند.</p>
+    <div class="type-grid">
+      <div class="specimen">
+        <div class="aa">پرتو</div>
+        <p style="font-size:22px;margin-top:10px">برق عادی، گاز پایدار، هوا متوسط</p>
+        <div class="weights">
+          <span style="font-weight:100">نازک</span><span style="font-weight:300">سبک</span><span style="font-weight:400">معمولی</span><span style="font-weight:500">متوسط</span><span style="font-weight:600">نیم‌پررنگ</span><span style="font-weight:700">پررنگ</span><span style="font-weight:800">خیلی پررنگ</span><span style="font-weight:900">سیاه</span>
+        </div>
+        <p class="mono" style="margin-top:18px;color:var(--muted);direction:ltr;text-align:left">Dastkhat Mono · #0F1F5C · 0123456789</p>
+      </div>
+      <div class="specimen scale">
+        <div class="r"><span style="font-size:40px;font-weight:800;line-height:1.25">تیتر صفحه</span><code>40 / 800 / 1.25</code></div>
+        <div class="r"><span style="font-size:34px;font-weight:800">تیتر بخش</span><code>34 / 800 / 1.35</code></div>
+        <div class="r"><span style="font-size:46px;font-weight:800;line-height:1.15">۷۸٪</span><code>46 / 800 / 1.15 عدد اصلی</code></div>
+        <div class="r"><span style="font-size:18px;font-weight:700">عنوان کارت</span><code>18 / 700</code></div>
+        <div class="r"><span style="font-size:15px">متن بدنه برای توضیح‌ها</span><code>15 / 400 / 1.8</code></div>
+        <div class="r"><span style="font-size:13px;color:var(--muted)">برچسب و توضیح کوچک</span><code>13 / 500</code></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UI DOC -->
+  <section class="sec reveal" id="ui">
+    <span class="eyebrow">۰۵ · مستندات رابط کاربری</span>
+    <h2>تصمیم‌های طراحی و دلیل‌هایشان</h2>
+    <p class="lead">این داشبورد از یک چیدمان مالی مرجع الهام گرفته و برای محتوای انرژی پرتو بازطراحی شده است: راست‌چین کامل، اعداد فارسی، و رنگ‌های وضعیت شبکه.</p>
+
+    <div class="doc-cards">
+      <div class="dc"><div class="n">۱</div><h4>راست‌چین واقعی</h4><p>به‌جای برعکس‌کردن تصویر، چیدمان از پایه با <code class="mono">dir="rtl"</code> و ویژگی‌های منطقی CSS ساخته شده.</p><ul><li>لوگو راست، ابزار کاربر چپ</li><li>نوار ابزار عمودی سمت راست، جایی که چشم فارسی‌زبان شروع می‌کند</li><li>نمودار از راست (ساعت ۰) به چپ پیش می‌رود</li></ul></div>
+      <div class="dc"><div class="n">۲</div><h4>سلسله‌مراتب سه‌لایه</h4><p>مه بنفش روشن، کارت سفید، و پنل سرمه‌ای تیره. چشم ابتدا عدد بزرگ را می‌بیند، بعد کارت‌ها، و در پایان پنل استان‌ها که برای کاوش است.</p><ul><li>یک کارت گرادیانی برای مهم‌ترین شاخص</li><li>پنل تیره برای جدا کردن «کاوش» از «نگاه سریع»</li></ul></div>
+      <div class="dc"><div class="n">۳</div><h4>رنگ = وضعیت</h4><p>سبز، کهربایی، نارنجی و قرمز فقط برای وضعیت شبکه به کار رفته‌اند، نه برای تزئین. هر وضعیت علاوه بر رنگ، برچسب متنی هم دارد تا برای کوررنگ‌ها هم قابل فهم باشد.</p><ul><li>عادی · مراقب · پیک · بحران</li></ul></div>
+      <div class="dc"><div class="n">۴</div><h4>شیشه و عمق، با احتیاط</h4><p>گلس‌مورفیسم فقط روی قاب اصلی، نشانه‌ها و تصاویر استفاده شده، نه پشت متن داده. شفافیت پشت عدد، خوانایی را پایین می‌آورد.</p><ul><li><code class="mono">backdrop-filter: blur(24px) saturate(140%)</code></li><li>لبهٔ نوری ۱ پیکسلی سفید برای حس شیشه</li></ul></div>
+      <div class="dc"><div class="n">۵</div><h4>گوشه‌های گرد هم‌خانواده</h4><p>شعاع‌ها از نشان پرتو و حروف Round آمده‌اند. هرچه جزء بزرگ‌تر، گوشه گردتر؛ کنترل‌های تعاملی کپسولی‌اند تا از کارت‌ها متمایز شوند.</p></div>
+      <div class="dc"><div class="n">۶</div><h4>حالت تیره و دسترس‌پذیری</h4><p>حالت تیره با یک کلیک در نوار کناری. کنتراست متن‌ها حداقل AA است، فوکوس صفحه‌کلید دیده می‌شود، و برای کاربرانی که حرکت کم می‌خواهند انیمیشن‌ها خاموش می‌شوند.</p></div>
+    </div>
+
+    <div class="split">
+      <div class="img-card"><img src="assets/img/glass-cards.webp" alt="کارت‌های شیشه‌ای معلق داشبورد"><span class="tag">لایه‌ها و عمق</span></div>
+      <div class="img-card"><img src="assets/img/glass-ray.webp" alt="پرتو نور از میان منشور شیشه‌ای"><span class="tag">ایدهٔ پرتو: نور از منشور</span></div>
+    </div>
+
+    <table class="spec">
+      <tr><th>توکن</th><th>مقدار</th><th>کاربرد و دلیل</th></tr>
+      <tr><td>فاصله‌گذاری</td><td><code>4 · 8 · 12 · 14 · 20 · 24 · 32</code></td><td>شبکهٔ ۴ پیکسلی؛ فاصلهٔ بین کارت‌ها ۲۰ و داخل کارت ۲۴ تا فضای تنفس کافی برای حروف فارسی بماند.</td></tr>
+      <tr><td>شعاع گوشه</td><td><code>10 · 14 · 20 · 28 · 36 · 999</code></td><td>چیپ ۱۰، دکمه ۱۴، کاشی ۲۰، کارت ۲۸، قاب ۳۶، کنترل‌ها کپسولی.</td></tr>
+      <tr><td>سایه</td><td><code>sh-1 · sh-2 · sh-3</code></td><td>سایه‌ها رنگ سرمه‌ای دارند نه سیاه، تا روی پس‌زمینهٔ بنفش کثیف به نظر نرسند.</td></tr>
+      <tr><td>ارتفاع کنترل</td><td><code>48 – 52px</code></td><td>بیشتر از حداقل ۴۴ پیکسل لمسی؛ مناسب موبایل.</td></tr>
+      <tr><td>فاصله خطوط</td><td><code>1.8</code> بدنه · <code>1.25</code> تیتر</td><td>دنباله‌ها و نقطه‌های فارسی فضای عمودی بیشتری از لاتین می‌خواهند.</td></tr>
+      <tr><td>حرکت</td><td><code>cubic-bezier(.2,.8,.2,1)</code> · ۲۰۰ تا ۸۰۰ میلی‌ثانیه</td><td>شروع سریع و توقف نرم، شبیه رابط‌های اپل. میله‌های نمودار از پایین رشد می‌کنند.</td></tr>
+      <tr><td>نقطهٔ شکست</td><td><code>1250px</code> · <code>900px</code></td><td>در تبلت نمودار تمام‌عرض می‌شود؛ در موبایل نوار کناری پنهان و کارت‌ها تک‌ستونی می‌شوند.</td></tr>
+    </table>
+
+    <h3 style="margin-top:40px;font-size:22px">کنتراست رنگ‌ها (WCAG 2.1)</h3>
+    <table class="spec">
+      <tr><th>متن</th><th>پس‌زمینه</th><th>نسبت</th><th>سطح</th></tr>
+      <tr><td><code>#0E1530</code> جوهر</td><td><code>#FFFFFF</code> سطح</td><td class="ratio">18.0 : 1</td><td class="pass">AAA</td></tr>
+      <tr><td><code>#0E1530</code> جوهر</td><td><code>#EEE8F0</code> مه</td><td class="ratio">14.9 : 1</td><td class="pass">AAA</td></tr>
+      <tr><td><code>#6B6F86</code> کم‌رنگ</td><td><code>#FFFFFF</code> سطح</td><td class="ratio">4.9 : 1</td><td class="pass">AA</td></tr>
+      <tr><td><code>#FFFFFF</code> سفید</td><td><code>#0F1F5C</code> سرمه‌ای برند</td><td class="ratio">15.3 : 1</td><td class="pass">AAA</td></tr>
+      <tr><td><code>#0B163F</code> سرمه‌ای</td><td><code>#C68BB5</code> ارکیده</td><td class="ratio">6.5 : 1</td><td class="pass">AA</td></tr>
+      <tr><td><code>#167A57</code> متن عادی</td><td><code>#FFFFFF</code> سطح</td><td class="ratio">5.3 : 1</td><td class="pass">AA</td></tr>
+      <tr><td><code>#8A5A00</code> متن مراقب</td><td><code>#FFFFFF</code> سطح</td><td class="ratio">5.9 : 1</td><td class="pass">AA</td></tr>
+      <tr><td><code>#B42318</code> متن بحران</td><td><code>#FFFFFF</code> سطح</td><td class="ratio">6.6 : 1</td><td class="pass">AA</td></tr>
+    </table>
+    <p class="lead" style="margin-top:12px;font-size:14px">رنگ‌های روشن وضعیت (مثل <code class="mono">#22B07D</code>) فقط برای نقطه، نوار و پس‌زمینهٔ چیپ هستند؛ برای متن، نسخهٔ تیره‌ترشان به کار می‌رود.</p>
+
+    <h3 style="margin-top:40px;font-size:22px">اجزا</h3>
+    <table class="spec">
+      <tr><th>جزء</th><th>ساختار</th><th>چرا این شکل</th></tr>
+      <tr><td>نوار ناوبری</td><td>کپسول سرمه‌ای، گزینهٔ فعال ارکیده</td><td>تضاد تیره روی پس‌زمینهٔ روشن ناوبری را لنگر صفحه می‌کند؛ ارکیده نشان می‌دهد کجایید.</td></tr>
+      <tr><td>کارت بار برق</td><td>عدد بزرگ، چیپ وضعیت، نوار ظرفیت، دو دکمه، سه بازهٔ زمانی</td><td>به سؤال اصلی کاربر جواب می‌دهد: «الان روشن کنم یا نه؟»</td></tr>
+      <tr><td>چهار شاخص</td><td>گاز (گرادیانی)، دما، کیفیت هوا، اوج بار</td><td>گاز تنها شاخص پایدار و خبر خوب است؛ برجسته شده تا صفحه فقط هشدار نباشد.</td></tr>
+      <tr><td>نمودار ۲۴ ساعته</td><td>میلهٔ پشته‌ای: پایه سرمه‌ای + مازاد هاشور ارکیده</td><td>هاشور یعنی «بخش اضافه بر حد عادی»؛ حتی در چاپ سیاه‌وسفید هم تشخیص‌پذیر است.</td></tr>
+      <tr><td>پنل استان‌ها</td><td>فهرست قابل کلیک + جزئیات شیشه‌ای</td><td>الگوی لیست/جزئیات؛ با کلیک روی هر استان، جزئیات بدون بارگذاری صفحه عوض می‌شود.</td></tr>
+      <tr><td>افزودن هشدار</td><td>کاشی با خط‌چین ارکیده</td><td>خط‌چین زبان جهانی «جای خالی، چیزی اضافه کن» است.</td></tr>
+    </table>
+  </section>
+
+  <footer>
+    <img src="assets/logo/parto-logotype.svg" alt="پرتو">
+    فونت دستخط نسخهٔ ۱.۲۲۰ · <span dir="ltr">SIL OFL 1.1</span> · ساخته‌شده برای <a href="https://parto.moku.ir" style="color:var(--orchid-600)">parto.moku.ir</a><br>
+    داده‌های داشبورد نمونه هستند و از صفحهٔ اصلی پرتو در ۱۲ آذر ۱۴۰۵ برداشته شده‌اند.
+  </footer>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

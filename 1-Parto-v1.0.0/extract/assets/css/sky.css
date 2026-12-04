@@ -1,0 +1,43 @@
+.sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--navy); pointer-events: none; }
+.sky-layer { position: absolute; inset: 0; opacity: 0; transition: opacity var(--dur-sky) var(--ease-out); }
+.sky-layer.is-on { opacity: 1; }
+.sky-green  { background: linear-gradient(180deg, #26425A 0%, #86A8CF 100%); }
+.sky-yellow { background: linear-gradient(180deg, #26425A 0%, #6F8FB3 45%, #D9B46A 100%); }
+.sky-orange { background: linear-gradient(180deg, #1F3A52 0%, #8A6A55 50%, #E8893A 100%); }
+.sky-red    { background: linear-gradient(180deg, #0B1422 0%, #3A2633 45%, #B4463F 100%); }
+.sky-orb {
+  position: absolute; left: var(--ox, 70%); top: var(--oy, 18%);
+  width: 560px; height: 560px; margin: -280px 0 0 -280px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 244, 236, .3) 0%, rgba(255, 244, 236, .1) 32%, rgba(255, 244, 236, 0) 64%);
+}
+.sky-orb.is-moon {
+  width: 360px; height: 360px; margin: -180px 0 0 -180px;
+  background: radial-gradient(circle, rgba(232, 236, 255, .22) 0%, rgba(232, 236, 255, .07) 30%, rgba(232, 236, 255, 0) 62%);
+}
+.sky-veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 20, 34, .52) 0%, rgba(11, 20, 34, .44) 50%, rgba(11, 20, 34, .28) 100%); }
+[data-theme="dark"] .sky-veil { background: linear-gradient(180deg, rgba(11, 22, 34, .66) 0%, rgba(11, 22, 34, .48) 45%, rgba(11, 22, 34, .42) 100%); }
+
+.on-sky { --module-a: .36; color: var(--on-sky); background: transparent; }
+.on-sky:has(.sky[data-sky="yellow"]) { --module-a: .5; }
+.on-sky:has(.sky[data-sky="orange"]) { --module-a: .5; }
+.on-sky:has(.sky[data-sky="red"]) { --module-a: .32; }
+[data-theme="dark"] .on-sky { --module-a: .34; }
+[data-theme="dark"] .on-sky:has(.sky[data-sky="yellow"]), [data-theme="dark"] .on-sky:has(.sky[data-sky="orange"]) { --module-a: .4; }
+[data-theme="dark"] .on-sky:has(.sky[data-sky="red"]) { --module-a: .3; }
+.on-sky .module, .on-sky .banner, .on-sky .chip-sky, .on-sky .tabbar { transition: background-color var(--dur-sky) var(--ease-out); }
+html:has(body.on-sky) { background: var(--navy); }
+
+.rings { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+.ring-cell { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+.ring-wrap { position: relative; width: 112px; height: 112px; margin-bottom: var(--s1); }
+.ring { width: 100%; height: 100%; transform: rotate(-90deg) scaleY(-1); }
+.ring circle { fill: none; stroke-width: 8; }
+.ring-track { stroke: rgba(255, 255, 255, .14); }
+.ring-bar { stroke: var(--lv, #FFFFFF); stroke-linecap: round; }
+.ring-num { position: absolute; inset: 0; display: grid; place-items: center; grid-auto-flow: column; align-content: center; justify-content: center; gap: 1px; }
+.ring-num b { font-size: 28px; font-weight: 300; }
+.ring-num small { font-size: 14px; font-weight: 300; margin-top: -8px; }
+.ring-name { font-size: 13px; font-weight: 500; color: var(--on-sky-3); }
+.ring-word { font-size: 15px; font-weight: 500; }
+.ring-sm { width: 44px; height: 44px; }
+.ring-sm circle { stroke-width: 10; }

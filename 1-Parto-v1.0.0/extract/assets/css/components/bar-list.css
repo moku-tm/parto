@@ -1,0 +1,10 @@
+.bar-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.bar-row { display: grid; grid-template-columns: minmax(88px, 34%) 1fr auto; align-items: center; gap: 12px; font-size: 14px; }
+.bar-name { color: var(--text-2, var(--ink)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar-track { height: 8px; border-radius: var(--r-pill); background: var(--soft); overflow: hidden; }
+.bar-fill { display: block; height: 100%; width: var(--bar, 0%); border-radius: inherit; background: var(--accent); transform-origin: right; animation: bar-in var(--dur-page) var(--ease-out) both; }
+.bar-val { min-width: 56px; text-align: left; font-weight: 600; }
+.bar-val small { font-weight: 400; color: var(--muted); }
+.bar-empty { color: var(--muted); font-size: 14px; }
+@keyframes bar-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .bar-fill { animation: none; } }

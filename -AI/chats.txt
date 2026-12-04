@@ -1,0 +1,14 @@
+https://claude.ai/code/cshk_012X37sUdKoXWoRMPjW3FzouWtbXUVXhyPuWemia9ZPoP3
+https://claude.ai/code/cshk_012X37sUvxDDRE83JUoUWrPG7naDycKCcdtDJj8XvRNzrU
+https://claude.ai/code/cshk_012X37sWPLEjEtkYSwkrXf4eKn2fy4XjeGRAbBcp6uqmJ4
+
+models used:
+claude-opuse-5.5 max / high 
+claude-fable-5.2 high 
+
+deepseek-v4.1-flash max
+deepseek-v4-flash max 
+
+glm-5.4 high 
+
+gemini-argon-4 

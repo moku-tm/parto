@@ -1,0 +1,72 @@
+﻿file,step,rows,action,detail
+peaks.csv,load,996,read,all columns read as text
+peaks.csv,empty rows,1,dropped,
+peaks.csv,date: whitespace,11,stripped,
+peaks.csv,date: Persian digits,58,converted to Latin digits,
+peaks.csv,date: Gregorian ISO,79,converted to Jalali,
+peaks.csv,date: dash-separated Jalali,39,normalised,
+peaks.csv,date: unpadded Jalali,45,zero-padded,
+peaks.csv,date: unparseable,0,dropped,
+peaks.csv,peak_mw: Persian digits,5,converted,
+peaks.csv,peak_mw: thousands separator,9,removed,
+peaks.csv,peak_mw: unit suffix 'MW',3,removed,
+peaks.csv,peak_mw: placeholder '-',0,set to empty,
+peaks.csv,day_peak_mw: Persian digits,0,converted,
+peaks.csv,day_peak_mw: thousands separator,0,removed,
+peaks.csv,day_peak_mw: unit suffix 'MW',0,removed,
+peaks.csv,day_peak_mw: placeholder '-',3,set to empty,
+peaks.csv,peak_mw: value in GW,6,x1000,"43.021, 49.730, 43.813, 53.946, 52.272, 48.952"
+peaks.csv,peak_mw: negative,2,sign flipped (abs),
+peaks.csv,peak_mw: zero,3,set to missing,
+peaks.csv,peak_mw: > 150 GW (typo),1,set to missing,431488
+peaks.csv,day_peak_mw: value in GW,0,x1000,
+peaks.csv,day_peak_mw: negative,0,sign flipped (abs),
+peaks.csv,day_peak_mw: zero,0,set to missing,
+peaks.csv,day_peak_mw: > 150 GW (typo),0,set to missing,
+peaks.csv,peak_time: 12h AM/PM,8,normalised to HH:MM (invalid -> empty),
+peaks.csv,peak_time: no separator,5,normalised to HH:MM (invalid -> empty),
+peaks.csv,peak_time: empty/placeholder,4,normalised to HH:MM (invalid -> empty),
+peaks.csv,peak_time: dot separator,4,normalised to HH:MM (invalid -> empty),
+peaks.csv,peak_time: with seconds,3,normalised to HH:MM (invalid -> empty),
+peaks.csv,peak_time: invalid clock (e.g. 24:xx),2,set to empty,
+peaks.csv,day_peak_time: empty/placeholder,98,normalised to HH:MM (invalid -> empty),
+peaks.csv,day_peak_time: invalid clock (e.g. 24:xx),0,set to empty,
+peaks.csv,day_peak_mw > peak_mw (columns swapped),5,swapped back (values + times),
+peaks.csv,exact duplicates (after normalisation),12,dropped,
+peaks.csv,conflicting values for same date,6,kept the larger (final) value,"1404/01/07: [38514, 40548]; 1404/06/18: [49869, 51649]; 1404/09/09: [44029, 46717]; 1404/12/04: [48526, 51349]; 1405/01/12: [36772, 39412]; 1405/03/16: [50910, 54697]"
+peaks.csv,peak_mw deviates > 30% from 15-day median,0,set to missing,
+peaks.csv,no valid peak_mw,11,row dropped (not imputed: peaks are the target),"1403/02/10, 1403/04/23, 1403/06/15, 1403/08/24, 1403/10/05, 1403/11/13, 1403/11/14, 1404/04/15, 1404/07/14, 1404/10/07, 1405/08/09"
+peaks.csv,days missing from the series,20,"reported, not invented","1403/02/10, 1403/04/03, 1403/04/23, 1403/06/15, 1403/08/04, 1403/08/24, 1403/09/27, 1403/10/05, 1403/11/13, 1403/11/14, 1404/02/06, 1404/04/15, 1404/05/17, 1404/07/01, 1404/07/14, 1404/07/28, 1404/10/07, 1404/11/16, 1405/08/09, 1405/09/06"
+weather_hourly.csv,load,46884,read,
+weather_hourly.csv,junk column 'load',40,column dropped,non-empty cells shown in rows
+weather_hourly.csv,city: non-canonical spelling,2346,mapped to Tehran/Karaj,
+weather_hourly.csv,city: unknown,0,dropped,
+weather_hourly.csv,time: space instead of T,1383,normalised,
+weather_hourly.csv,time: DD/MM/YYYY,469,normalised,
+weather_hourly.csv,time: UTC 'Z' stamps (:30 minutes),222,+03:30 -> Asia/Tehran,['Karaj'] 2025-10-09T20:30Z .. 2025-10-19T19:30Z
+weather_hourly.csv,time: unparseable,0,dropped,
+weather_hourly.csv,temperature: decimal comma,138,fixed,
+weather_hourly.csv,temperature: sentinel -999,93,set to missing,
+weather_hourly.csv,humidity: '%' sign,231,removed,
+weather_hourly.csv,humidity: outside 0..100,138,set to missing,
+weather_hourly.csv,wind: negative or > 150 km/h,67,set to missing,
+weather_hourly.csv,"duplicate (city, time)",231,merged (mean of non-missing),
+weather_hourly.csv,outside peaks date range,96,dropped,2024-03-18 00:00:00 .. 2024-03-19 23:00:00
+weather_hourly.csv,missing hours (after grid),1003,see imputation below,
+weather_hourly.csv,temperature: Fahrenheit days (Tehran),168,converted (x-32)*5/9,"2025-07-01, 2025-07-02, 2025-07-03, 2025-07-04, 2025-07-05, 2025-07-06, 2025-07-07"
+weather_hourly.csv,temperature: stuck sensor (Karaj),47,set to missing,2026-02-14 00:00:00 .. 2026-02-15 23:00:00 value=7.3
+weather_hourly.csv,temperature: spike > 10C from 7h median (Karaj),11,set to missing,
+weather_hourly.csv,temperature: spike > 10C from 7h median (Tehran),22,set to missing,
+weather_hourly.csv,wind: m/s instead of km/h (Tehran),120,x3.6,"2026-04-01, 2026-04-02, 2026-04-03, 2026-04-04, 2026-04-05"
+weather_hourly.csv,temp: imputed (Tehran),478,"478 linear (<=3h), 0 from Karaj + offset",
+weather_hourly.csv,temp: imputed (Karaj),605,"488 linear (<=3h), 117 from Tehran + offset",
+weather_hourly.csv,rh: imputed (Tehran),486,"486 linear (<=3h), 0 from Karaj + offset",
+weather_hourly.csv,rh: imputed (Karaj),560,"490 linear (<=3h), 71 from Tehran + offset",
+weather_hourly.csv,ws: imputed (Tehran),383,"383 linear (<=3h), 0 from Karaj + offset",
+weather_hourly.csv,ws: imputed (Karaj),455,"385 linear (<=3h), 70 from Tehran + offset",
+climate_normals.csv,load,575,read,
+climate_normals.csv,city: non-canonical spelling,6,mapped,
+climate_normals.csv,hour = 24,1,interpreted as hour 0 (dropped if hour 0 exists),
+climate_normals.csv,exact duplicates,2,dropped,
+climate_normals.csv,value in Fahrenheit (vs neighbouring hours),2,converted,"Karaj,6,8: 73.9->23.3; Tehran,12,22: 46.9->8.3"
+climate_normals.csv,"missing (city, month, hour)",4,filled with mean of neighbouring hours,"Karaj,1,22; Karaj,9,7; Tehran,6,1; Tehran,10,8"
